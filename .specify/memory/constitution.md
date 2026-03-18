@@ -1,50 +1,76 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+- Version change: none -> 0.1.0
+- Modified principles: (initialized)
+- Added sections: Core Principles, Non-functional Constraints, Development Workflow
+- Removed sections: none
+- Templates requiring updates: ✅ .specify/templates/plan-template.md (already aligned), ✅ .specify/templates/spec-template.md (aligned), ✅ .specify/templates/tasks-template.md (aligned)
+- Follow-up TODOs: none
+-->
+
+# Test1 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Outcome-Driven Delivery
+Product and engineering work MUST start from clearly stated user outcomes and business value.
+- Every feature, spec, and task MUST define the user problem and acceptance criteria before implementation.
+- Work that does not create observable value for users or stakeholders MUST be deferred or refocused.
+- We measure success by shipped outcomes and validated feedback, not by raw output.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clear, Minimal Specifications
+Every feature MUST be specified with unambiguous requirements and testable acceptance criteria.
+- Specs MUST include user scenarios, functional requirements, and measurable success criteria.
+- Scope MUST be minimized to what is necessary for an MVP and avoid gold-plating.
+- Ambiguous requirements MUST be marked as [NEEDS CLARIFICATION] and resolved before implementation.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First and Incremental Implementation
+Testing MUST be first-class: write tests before implementation and iterate rapidly in small increments.
+- For each user story, create tests/acceptance checks that fail before code changes and pass after.
+- Implement in small increments with clear checkpoints and independent story validation.
+- Refactor continuously; no technical debt should be hidden by large unsafe changes.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Observability and Safe Changes
+All code MUST be observable, and changes MUST be safe to deploy, monitor, and roll back.
+- Logging, errors, and metrics MUST be clear enough to diagnose issues in staging and production.
+- Changes MUST include explicit risk assessments for breaking behavior and rollback/verifications.
+- Production-impacting changes MUST include mitigation plans and post-deploy validation steps.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Collaboration, Review, and Continuous Improvement
+Work MUST be transparent, reviewed, and improved from real feedback.
+- Every change MUST have peer review and documented rationale for complexity.
+- Team decisions MUST be captured in issue/spec artifacts and revisited as needed.
+- Process improvements MUST be tracked and adopted regularly.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Non-functional Constraints
+- Security: Sensitive data MUST be handled according to least privilege and protected in transit and at rest.
+- Quality: Code MUST pass automated tests and linting before merge; critical paths MUST have regression tests.
+- Performance: Any performance constraints MUST be explicit in specs and validated with benchmarks where applicable.
+- Compliance: Any required compliance (privacy, accessibility, regulatory) MUST be identified in the plan and verified before release.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+- Work starts from a feature spec in `/specs/[###-feature-name]/spec.md` with user stories and success criteria.
+- Plan output (`plan.md`) MUST include technical context, constitution checks, and structure decisions.
+- Tasks MUST map to user stories, support independent testing, and use the phase-based plan template.
+- PRs MUST include links to the feature spec and tests; reviewers check constitution compliance as part of review.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- This constitution is the source of truth for project execution behavior in this repository.
+- Amendments require a documented change, team agreement, and a new constitution version.
+- Governance review at least quarterly: each principal contributor MUST verify the constitution still matches team process.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Amendment Process**:
+1. Propose text changes in a draft PR with explicit rationale.
+2. Reviewers validate against current principles and add one concrete example for each changed rule.
+3. Merge amendment with updated version and dates.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Versioning Policy**:
+- MAJOR bump for substantive principle changes or redefinition of governance.
+- MINOR bump for added principles, new mandatory sections, or new constraints.
+- PATCH bump for wording clarifications, grammar fixes, or editorial cleanup.
+
+**Compliance**:
+- Every implementation plan (`plan.md`) MUST include a constitution check and explicit risk or complexity justification for non-trivial deviations.
+- Code review checklists MUST verify at least one principle from this constitution is satisfied for each merged PR.
+
+**Version**: 0.1.0 | **Ratified**: 2026-03-18 | **Last Amended**: 2026-03-18
